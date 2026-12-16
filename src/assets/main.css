@@ -1,35 +1,35 @@
-@import './base.css';
-
-#app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  font-weight: normal;
+body {
+  margin: 0;
+  background: #f4f7fa;
+  color: #14253b;
+  font: 16px/1.55 system-ui, sans-serif;
+  word-break: keep-all;
 }
-
-a,
-.green {
-  text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
-}
-
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
-  }
-}
-
-@media (min-width: 1024px) {
-  body {
-    display: flex;
-    place-items: center;
-  }
-
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
-  }
+main { width: min(860px, 92%); margin: 5vh auto; }
+header, .action, .response div { display: flex; align-items: center; gap: 16px; }
+header { justify-content: space-between; border-bottom: 1px solid #d8e0e8; padding-bottom: 16px; }
+header strong { font-size: 23px; letter-spacing: -1px; }
+header span, small, p { color: #52647a; }
+h1 { margin: 36px 0 0; letter-spacing: -1px; }
+p { margin: 4px 0 24px; }
+section { background: white; border: 1px solid #dee5ed; padding: clamp(16px, 4vw, 36px); border-radius: 20px; }
+ol { margin: 0 0 24px; padding: 0; display: flex; list-style: none; }
+li { flex: 1; display: grid; justify-items: center; gap: 5px; position: relative; }
+li:not(:last-child)::after { content: '→'; position: absolute; right: -8px; top: 4px; color: #8192a7; }
+li b { background: #e7efff; color: #2153c4; padding: 5px 10px; border-radius: 9px; font-size: 14px; }
+.success li b { background: #dcf8ef; color: #006950; }
+.action { border-top: 1px solid #e0e6ed; padding: 22px 0 10px; justify-content: space-between; flex-wrap: wrap; }
+code b, .success p { color: #00745c; }
+button { border: 0; background: #2153c4; color: white; font: inherit; font-weight: 600; padding: 10px 20px; border-radius: 9px; cursor: pointer; }
+button:hover { background: #183e96; }
+button:disabled { opacity: .65; cursor: wait; }
+.error { color: #b02932; }
+.response { background: #14253b; color: #cad7e7; border-radius: 12px; padding: 18px 22px; font-size: 14px; }
+.response span:first-child { margin-right: auto; }
+pre { color: #8ae7ce; overflow: auto; min-height: 6em; margin-bottom: 0; }
+@media (max-width: 640px) {
+  ol { flex-direction: column; gap: 10px; }
+  li { grid-template-columns: 44px 1fr auto; align-items: center; justify-items: start; }
+  li:not(:last-child)::after { content: none; }
+  .response { padding: 14px; }
 }
