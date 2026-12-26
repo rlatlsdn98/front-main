@@ -6,6 +6,7 @@ function isErrorResponse(data: unknown): data is ErrorResponse {
 
     return 'code' in data
         && (data.code === 'AUTH_REQUIRED'
+            || data.code === 'AUTH_UNAVAILABLE'
             || data.code === 'ACCESS_DENIED'
             || data.code === 'CSRF_INVALID')
         && 'message' in data

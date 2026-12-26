@@ -1,5 +1,6 @@
 export type ErrorCode =
     | 'AUTH_REQUIRED'
+    | 'AUTH_UNAVAILABLE'
     | 'ACCESS_DENIED'
     | 'CSRF_INVALID'
 
